@@ -1,5 +1,6 @@
 import styles from "./CardMenu.module.css";
 import stylesBtn from "./Buttons.module.css";
+
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -49,7 +50,7 @@ function CardMenu({ size="normal", tipo, title, items, onStartSelecting, onStart
                     {organizationOpen && (
                         <div>
                             <button onClick={() => {
-                                onStartOrganizing();
+                                onStartOrganizing(handleStartOrganizing);
                                 setMenuOpen(false);
                                 setOrganizationOpen(false);
                             }}>
@@ -67,6 +68,8 @@ function CardMenu({ size="normal", tipo, title, items, onStartSelecting, onStart
                     )}
                 </div>
             )}
+
+            
         </div>
     );
 }

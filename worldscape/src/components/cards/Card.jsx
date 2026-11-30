@@ -7,6 +7,7 @@ import { SortableContext, horizontalListSortingStrategy, useSortable, arrayMove 
 
 import AddButton from "../buttons/AddButton";
 import CardMenu from "../buttons/CardMenu";
+import useItemSelection from "../../hooks/useItemSelection";
 
 function SortableCover({ item, children, organizing }) {
     const { 
@@ -32,8 +33,14 @@ function SortableCover({ item, children, organizing }) {
 }
 
 function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = false }) {
-    const [selectingItem, setSelectingItem] = useState(false); // para excluir
-    const [selectingItemIds, setSelectingItemIds] = useState([]);
+    const {
+        selectingItem,
+        selectingItemIds,
+        startSelection,
+        toggleItem,
+        cancelSelection,
+        removeSelectedItems
+    } = useItemSelection();
 
     const [organizing, setOrganizing] = useState(false); // para organizar a ordem
     const [orderedItems, setOrderedItems] = useState(items); // para guardar a ordem q esta sendo editada
@@ -82,8 +89,7 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
     }
 
     function handleStartOrganizing() {
-        setSelectingItem(false);
-        setSelectingItemIds([]);
+        cancelSelection();
 
         setOriginalItems(orderedItems);
         setOrganizing(true);
@@ -109,8 +115,7 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                         items={items} 
                         onStartSelecting={() => {
                             setOrganizing(false);
-                            setSelectingItemIds([]);
-                            setSelectingItem(true);
+                            startSelection();
                         }}
                         onStartOrganizing={handleStartOrganizing}
                     />
@@ -141,11 +146,7 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                                             onClick={() => {
                                                 if (!selectingItem) return;
 
-                                                setSelectingItemIds(prev =>
-                                                    prev.includes(item.id)
-                                                        ? prev.filter(id => id !== item.id)
-                                                        : [...prev, item.id]
-                                                );
+                                                toggleItem(item.id);
                                             }} 
                                         >
                                             <img
@@ -162,11 +163,7 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                                                     onClick={(event) => {
                                                         event.stopPropagation();
 
-                                                        setSelectingItemIds(prev =>
-                                                            prev.includes(item.id) // verifica se o item ja esta selecionado
-                                                                ? prev.filter(id => id !== item.id)
-                                                                : [...prev, item.id]
-                                                        );
+                                                        toggleItem(item.id);
                                                     }}
                                                 >
                                                     x
@@ -188,14 +185,12 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                                 <p 
                                     key={item.id ?? item.titulo}
                                     onClick={() => {
-                                        setSelectingItemIds(prev =>
-                                            prev.includes(item.id)
-                                                ? prev.filter(id => id !== item.id)
-                                                : [...prev, item.id]
-                                        );
+                                        if (!selectingItem) return;
+
+                                        toggleItem(item.id);
                                     }}
                                     style={{
-                                        outline: selectingItemIds === item.id ? "3px solid #8a67d8" : "none"
+                                        outline: selectingItemIds.includes(item.id) ? "3px solid #8a67d8" : "none"
                                     }}
                                 >
                                     {item.titulo || item.title}
@@ -210,30 +205,14 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                 <div className={styles.selectionActions}>
                     <button 
                         className={styles.cancelButton}
-                        onClick={() => {
-                        setSelectingItem(false);
-                        setSelectingItemIds([]);
-                    }}>
+                        onClick={cancelSelection}>
                         Cancelar
                     </button>
 
                     <button 
                         className={styles.removeButton}
                         disabled={selectingItemIds.length === 0}
-                        onClick={async () => {
-                            const confirmar = window.confirm(
-                                `Tem certeza de que deseja remover ${selectingItemIds.length} itens da estante?`
-                            );
-
-                            if (!confirmar) return;
-
-                            for (const id of selectingItemIds) {
-                                await onDelete(id);
-                            }
-
-                            setSelectingItem(false);
-                            setSelectingItemIds([]);
-                        }}
+                        onClick={() => removeSelectedItems(onDelete)}
                     >
                         Remover
                     </button>
