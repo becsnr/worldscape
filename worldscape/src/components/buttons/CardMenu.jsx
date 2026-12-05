@@ -4,7 +4,7 @@ import stylesBtn from "./Buttons.module.css";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-function CardMenu({ size="normal", tipo, title, items, onStartSelecting, onStartOrganizing }) {
+function CardMenu({ size="normal", tipo, title, onStartSelecting, onStartOrganizing }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [organizationOpen, setOrganizationOpen] = useState(false);
     const menuRef = useRef(null);
