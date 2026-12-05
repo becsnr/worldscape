@@ -50,7 +50,7 @@ function CardMenu({ size="normal", tipo, title, items, onStartSelecting, onStart
                     {organizationOpen && (
                         <div>
                             <button onClick={() => {
-                                onStartOrganizing(handleStartOrganizing);
+                                onStartOrganizing();
                                 setMenuOpen(false);
                                 setOrganizationOpen(false);
                             }}>

@@ -1,13 +1,13 @@
 import styles from "./Card.module.css";
 import { CSS } from "@dnd-kit/utilities";
 
-import { useEffect, useState } from "react";
 import { DndContext, closestCenter, PointerSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
-import { SortableContext, horizontalListSortingStrategy, useSortable, arrayMove } from "@dnd-kit/sortable";
+import { SortableContext, horizontalListSortingStrategy, useSortable } from "@dnd-kit/sortable";
 
 import AddButton from "../buttons/AddButton";
 import CardMenu from "../buttons/CardMenu";
 import useItemSelection from "../../hooks/useItemSelection";
+import useItemOrganization from "../../hooks/useItemOrganization";
 
 function SortableCover({ item, children, organizing }) {
     const { 
@@ -33,6 +33,7 @@ function SortableCover({ item, children, organizing }) {
 }
 
 function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = false }) {
+    // para selecionar e remover item da estante
     const {
         selectingItem,
         selectingItemIds,
@@ -42,9 +43,15 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
         removeSelectedItems
     } = useItemSelection();
 
-    const [organizing, setOrganizing] = useState(false); // para organizar a ordem
-    const [orderedItems, setOrderedItems] = useState(items); // para guardar a ordem q esta sendo editada
-    const [originalItems, setOriginalItems] = useState(items); // guardar a ordem anterior p/ poder cancelar
+    // para mover item na estante
+    const {
+        organizing,
+        orderedItems,
+        startOrganizing,
+        handleDragEnd,
+        cancelOrganizing,
+        saveOrganizing
+    } = useItemOrganization(items);
 
     const sensors = useSensors(
         useSensor(PointerSensor, { // detecta o movimento com mouse
@@ -60,48 +67,6 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
         })
     );
 
-    useEffect(() => { // sincroniza a lista temporaria
-        setOrderedItems(items);
-    }, [items]);
-
-    // descobrir nova ordem dos items
-    function handleDragEnd(event) {
-        const { active, over } = event;
-
-        if (!over || active.id === over.id) return;
-
-        const oldIndex = orderedItems.findIndex(
-            (item) => item.id === active.id
-        );
-
-        const newIndex = orderedItems.findIndex(
-            (item) => item.id === over.id
-        );
-
-        const newItems = arrayMove(orderedItems, oldIndex, newIndex);
-
-        setOrderedItems(newItems); // atualiza a lista exibida na tela
-    }
-
-    function handleCancelOrganizing() {
-        setOrderedItems(originalItems); // recupera a ordem que estava salva antes da edição
-        setOrganizing(false); // encerra o modo de edição
-    }
-
-    function handleStartOrganizing() {
-        cancelSelection();
-
-        setOriginalItems(orderedItems);
-        setOrganizing(true);
-    }
-
-    async function handleSaveOrganizing() {
-        await onUpdateOrder(orderedItems.map(item => item.id));
-
-        setOriginalItems(orderedItems);
-        setOrganizing(false);
-    }
-
     return (
         <div className={`${styles.card} ${expanded ? styles.expanded : ""} ${selectingItem || organizing ? styles.selecting : ""}`} >
             <div className={styles.header}>
@@ -114,10 +79,13 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                         title={title} 
                         items={items} 
                         onStartSelecting={() => {
-                            setOrganizing(false);
+                            cancelOrganizing();
                             startSelection();
                         }}
-                        onStartOrganizing={handleStartOrganizing}
+                        onStartOrganizing={() => {
+                            cancelSelection();
+                            startOrganizing();
+                        }}
                     />
                 </div>
             </div> 
@@ -223,14 +191,14 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                 <div className={styles.selectionActions}>
                     <button 
                         className={styles.cancelButton}
-                        onClick={handleCancelOrganizing}
+                        onClick={cancelOrganizing}
                     >
                         Cancelar
                     </button>
 
                     <button 
                         className={styles.saveButton}
-                        onClick={handleSaveOrganizing}
+                        onClick={() => saveOrganizing(onUpdateOrder)}
                     >
                         Salvar
                     </button>
