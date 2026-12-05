@@ -7,7 +7,6 @@ import { useNavigate, useParams } from "react-router-dom";
 function CardMenu({ size="normal", tipo, title, items, onStartSelecting, onStartOrganizing }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [organizationOpen, setOrganizationOpen] = useState(false);
-    const [selectingItem, setSelectingItem] = useState(false);
     const menuRef = useRef(null);
     const navigate = useNavigate();
     const { nick } = useParams();
