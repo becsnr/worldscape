@@ -77,6 +77,24 @@
     text-align: center;
 }
 
+.mediaTextCard {
+    position: relative;
+    width: 140px;
+    min-height: 200px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    border-radius: 10px;
+    background: #e8e0f2;
+    text-align: center;
+}
+
 /* DESKTOP */
 /* @media (min-width: 768px) {
     .cardInfo {

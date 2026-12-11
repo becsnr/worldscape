@@ -4,3 +4,8 @@
 
     padding: 10px;
 }
+
+.filterHeader div {
+    display: flex;
+    gap: 10px;
+}

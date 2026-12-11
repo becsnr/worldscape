@@ -1,21 +1,37 @@
 import styles from "./MediaPage.module.css";
 
-function MediaPage({ items, onDelete, onUpdateOrder }) {
+import useDragSensors from "../hooks/useDragSensors";
+import SortableMediaGrid from "./media/SortableMediaGrid";
+import MediaActions from "./media/MediaActions";
+
+function MediaPage({ items, selectingItem, selectingItemIds, organizing, onToggleItem, onDeleteSelected, onCancelSelection, onDragEnd, onCancelOrganizing, onSaveOrganizing }) {
+    
+    const sensors = useDragSensors();
+
     return (
         <div className={styles.mediaPage}>
-            <div className={styles.mediaCover}>
-                {items?.map((item) => (
-                    <div className={styles.mediaCard} key={item.title}>
-                        <img src={item.image} alt={item.title} />
+            <SortableMediaGrid 
+                items={items}
+                sensors={sensors}
+                organizing={organizing}
+                selectingItem={selectingItem}
+                selectingItemIds={selectingItemIds}
+                onToggleItem={onToggleItem}
+                onDragEnd={onDragEnd}
+                containerClass={styles.mediaCover}
+                cardClass={styles.mediaCard}
+                textCardClass={styles.mediaTextCard}
+            />
 
-                        <div className={styles.cardInfo}>
-                            <p>{item.title}</p>
-                            <span>{item.author}</span>
-                        </div>
-                    </div>
-                ))
-                }
-            </div>
+            <MediaActions 
+                selectingItem={selectingItem}
+                selectingItemIds={selectingItemIds}
+                onCancelSelection={onCancelSelection}
+                onDeleteSelected={onDeleteSelected}
+                organizing={organizing}
+                onCancelOrganizing={onCancelOrganizing}
+                onSaveOrganizing={onSaveOrganizing}
+            />
         </div>
     )
 }

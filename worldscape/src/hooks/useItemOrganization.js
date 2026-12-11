@@ -37,6 +37,13 @@ function useItemOrganization(items) {
             item => item.id === over.id
         );
 
+        console.log({
+            activeId: active.id,
+            overId: over.id,
+            oldIndex,
+            newIndex
+        });
+
         const newItems = arrayMove(orderedItems, oldIndex, newIndex);
 
         // atualiza o estado temporário

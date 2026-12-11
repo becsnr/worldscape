@@ -1,13 +1,21 @@
 import styles from "./FilterHeader.module.css"
 import FilterButton from "./FilterButton";
 import AddButton from "../buttons/AddButton";
+import CardMenu from "../buttons/CardMenu";
 
-function FilterHeader({ onAddClick }) {
+function FilterHeader({ onAddClick, onStartSelecting, onStartOrganizing }) {
     return (
         <header className={styles.filterHeader}>
             <FilterButton />
 
-            <AddButton onClick={onAddClick} />
+            <div>
+                <AddButton onClick={onAddClick} />
+                
+                <CardMenu 
+                    onStartSelecting={onStartSelecting}
+                    onStartOrganizing={onStartOrganizing}
+                />
+            </div>
         </header>
     );
 }

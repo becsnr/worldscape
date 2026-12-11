@@ -22,6 +22,11 @@
     border-radius: 10px;
 }
 
+.cardMenu-options div {
+    display: flex;
+    flex-direction: column;
+}
+
 .cardMenu-options button {
     display: flex;
     justify-content: space-between;
