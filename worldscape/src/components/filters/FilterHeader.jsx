@@ -12,6 +12,7 @@ function FilterHeader({ onAddClick, onStartSelecting, onStartOrganizing }) {
                 <AddButton onClick={onAddClick} />
                 
                 <CardMenu 
+                    isPage={true}
                     onStartSelecting={onStartSelecting}
                     onStartOrganizing={onStartOrganizing}
                 />

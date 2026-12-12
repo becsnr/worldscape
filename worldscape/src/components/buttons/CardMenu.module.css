@@ -46,3 +46,27 @@
 .cardMenu-options button:hover {
     background-color: #302641;
 }
+
+.cardMenu-options .organizationTitle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px;
+
+    color: #b8a6e8;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.cardMenu-options span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+
+    position: relative;
+    top: -4px;
+}
