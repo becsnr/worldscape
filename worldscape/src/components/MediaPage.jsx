@@ -9,7 +9,7 @@ function MediaPage({ items, selectingItem, selectingItemIds, organizing, onToggl
     const sensors = useDragSensors();
 
     return (
-        <div className={styles.mediaPage}>
+        <div className={`${styles.mediaPage} ${organizing ? styles.organizing : ""}`}>
             <SortableMediaGrid 
                 items={items}
                 sensors={sensors}
@@ -23,15 +23,17 @@ function MediaPage({ items, selectingItem, selectingItemIds, organizing, onToggl
                 textCardClass={styles.mediaTextCard}
             />
 
-            <MediaActions 
-                selectingItem={selectingItem}
-                selectingItemIds={selectingItemIds}
-                onCancelSelection={onCancelSelection}
-                onDeleteSelected={onDeleteSelected}
-                organizing={organizing}
-                onCancelOrganizing={onCancelOrganizing}
-                onSaveOrganizing={onSaveOrganizing}
-            />
+            <div className={organizing ? styles.fixedActions : ""}>
+                <MediaActions
+                    selectingItem={selectingItem}
+                    selectingItemIds={selectingItemIds}
+                    onCancelSelection={onCancelSelection}
+                    onDeleteSelected={onDeleteSelected}
+                    organizing={organizing}
+                    onCancelOrganizing={onCancelOrganizing}
+                    onSaveOrganizing={onSaveOrganizing}
+                />
+            </div>
         </div>
     )
 }
