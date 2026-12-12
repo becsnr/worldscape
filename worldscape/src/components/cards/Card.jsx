@@ -38,6 +38,7 @@ function Card({ title, items, tipo, onDelete, onUpdateOrder, onAdd, expanded = f
                         tipo={tipo} 
                         title={title} 
                         items={items} 
+                        expanded={expanded}
                         onStartSelecting={startSelecting}
                         onStartOrganizing={startOrganizing}
                     />

@@ -4,7 +4,7 @@ import stylesBtn from "./Buttons.module.css";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-function CardMenu({ size="normal", tipo, title, onStartSelecting, onStartOrganizing }) {
+function CardMenu({ size="normal", tipo, title, expanded, onStartSelecting, onStartOrganizing }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [organizationOpen, setOrganizationOpen] = useState(false);
     const menuRef = useRef(null);
@@ -33,14 +33,16 @@ function CardMenu({ size="normal", tipo, title, onStartSelecting, onStartOrganiz
 
             {menuOpen && (
                 <div className={styles['cardMenu-options']}>
-                    <button onClick={() => {
-                        navigate(`/${nick}/estante/${tipo}`, {
-                            state: { title }
-                        });
-                        setMenuOpen(false);
-                    }}>
-                        Expandir estante
+                    {!expanded && (
+                        <button onClick={() => {
+                            navigate(`/${nick}/estante/${tipo}`, {
+                                state: { title }
+                            });
+                            setMenuOpen(false);
+                        }}>
+                            Expandir estante
                     </button>
+                    )}
 
                     <button onClick={() => setOrganizationOpen(!organizationOpen)}>
                         Organização <span>&gt;</span>
