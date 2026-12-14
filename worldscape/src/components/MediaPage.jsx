@@ -23,7 +23,7 @@ function MediaPage({ items, selectingItem, selectingItemIds, organizing, onToggl
                 textCardClass={styles.mediaTextCard}
             />
 
-            <div className={organizing ? styles.fixedActions : ""}>
+            <div className={organizing || selectingItem ? styles.fixedActions : ""}>
                 <MediaActions
                     selectingItem={selectingItem}
                     selectingItemIds={selectingItemIds}
