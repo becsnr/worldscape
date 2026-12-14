@@ -7,22 +7,27 @@ import { login } from "../services/auth";
 function Login() {
     const [nick, setNick] = useState("");
     const [password, setPassword] = useState("");
-    const [message, setMessage] = useState("");
-    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState(""); // guarda msgs de erro ou info p/ o usuário
+    const [loading, setLoading] = useState(false); // controla se o login está sendo processado
 
-    const navigate = useNavigate();
+    const navigate = useNavigate(); // permite navegar p/ outras rotas
 
+    // executada qnd o form é enviado
     async function handleLogin(event) {
-        event.preventDefault();
-        setMessage("");
-        setLoading(true);
+        event.preventDefault(); // impede q o form recarregue a page
+        setMessage(""); // limpa qualquer msg anterior
+        setLoading(true); // informa q o processo de login começou
 
         try {
+            // tenta realizar o login com o nick e senha passadas
             await login(nick, password);
+            // se o login der certo, redireciona p/ o perfil do usuário
             navigate(`/@${nick}`);
         } catch (erro) {
+            // se der algum erro, mostra a msg recebida
             setMessage(erro.message);
         } finally {
+            // finaliza o estado de carregamento
             setLoading(false);
         }
     }
@@ -31,6 +36,7 @@ function Login() {
         <section className={styles.loginSection}>
             <h1>WorldScape</h1>
 
+            {/* ao enviar, executa handleLogin */}
             <form onSubmit={handleLogin} className={styles.formLogin}>
                 <div className={styles.options}>
                     <p>Login</p>
