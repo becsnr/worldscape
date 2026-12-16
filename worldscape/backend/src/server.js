@@ -149,23 +149,34 @@ app.get("/users/:nick/items", (req, res) => {
 
 // PERFIL
 function verificarToken(req, res, next) {
+    // obtém o cabeçalho authorization enviado pelo frontend
+    // é ele q recebe o token JWT
     const authHeader = req.headers.authorization;
 
+    // verifica se o cabeçalho authorization foi enviado
     if (!authHeader) {
         return res.status(401).json({
             message: "Token não fornecido!"
         });
     }
 
+    // separa o tipo de autenticação do token
+    // ex: "bearer abc123" -> "abc123"
     const token = authHeader.split(" ")[1];
 
     try {
+        // verifica se o token é válido usando a cahve secreta
+        // se for válido, recupera os dados armazenados nele
         const usuario = jwt.verify(token, JWT_SECRET);
 
+        // guarda os dados do usuário autenticado na requisição
         req.usuario = usuario;
 
+        // permite q a requisição continue p/ a próxima etapa
         next();
+
     } catch (error) {
+        // se o token for inválido ou estiver expirado, interrompe a requisição e retorna  um erro
         return res.status(401).json({
             message: "Token inválido ou expirado!"
         });
