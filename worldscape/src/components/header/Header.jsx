@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import LoginButton from "../profile&login/LoginButton";
+import { logout } from "../../services/auth";
 
 function Header({ nick, onEditProfile }) {
     const navigate = useNavigate();
@@ -15,6 +16,18 @@ function Header({ nick, onEditProfile }) {
     
     const [menuOpen, setMenuOpen] = useState(false);
 
+    // realizar saída do usuário
+    function handleLogout() {
+        // remover os dados de autenticação
+        logout();
+
+        // fechar o menu 
+        setMenuOpen(false);
+
+        // redirecionar para a tela de login
+        navigate("/");
+    }
+
     return (
         <header className={styles.headerLogo}>
             <div className={styles.logo}>
@@ -22,7 +35,7 @@ function Header({ nick, onEditProfile }) {
             </div>
 
             {!isLogged ? (
-                    <LoginButton onClick={() => navigate("/login")} />
+                    <LoginButton onClick={() => navigate("/")} />
                 ) : (
                     <div className={styles.headerContainer}>
                         <button
@@ -42,6 +55,13 @@ function Header({ nick, onEditProfile }) {
                                         Editar perfil
                                     </button>
                                 )}
+
+                                <button 
+                                    type="button"
+                                    onClick={handleLogout}
+                                >
+                                    Sair
+                                </button>
                             </div>
                         )}
                     </div>

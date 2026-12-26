@@ -36,6 +36,15 @@ export async function login(nick, password) {
     return dados;
 }
 
+// função responsável por realizar o logout
+export function logout() {
+    // remove o token JWT salvo no navegador
+    localStorage.removeItem("token");
+
+    // remove o nick do usuário conectado
+    localStorage.removeItem("nick");
+}
+
 // função responsável por cadastrar um novo usuário
 export async function register(nick, password) {
     const resposta = await fetch(`${API_URL}/users`, {
