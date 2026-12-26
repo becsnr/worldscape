@@ -6,7 +6,7 @@ const multer = require("multer"); // recebe arquivos enviados pelo front, como o
 const path = require("path"); // trabalha com caminhos de arquivos e pastas
 const fs = require("fs"); // permite acessar e manipular o sistema de arquivos, como criar pastas, verificar se existem e ler ou exluir arquivos
 
-const { db, addUser, getUserByNick, getUserById, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
+const { db, addUser, getUserByNick, findUserByNick, getUserById, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
 
 const JWT_SECRET = "minha-chave-secreta";
 
@@ -155,6 +155,23 @@ app.get("/users", (req, res) => {
         `).all();
 
     res.json(users);
+});
+
+// VERIFICAR SE O NICK JÁ ESTÁ CADASTRADO
+app.get("/users/check-nick", (req, res) => {
+    const nick = req.query.nick?.trim();
+
+    if (!nick) {
+        return res.status(400).json({
+            message: "Informe um nick!"
+        });
+    }
+
+    const user = findUserByNick.get(nick);
+
+    res.json({
+        exists: !!user
+    });
 });
 
 // BUSCAR USUÁRIO

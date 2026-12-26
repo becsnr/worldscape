@@ -34,10 +34,11 @@
     gap: 50px; 
 }
 
-.formLogin .options p {
+.formLogin .options button {
     margin: 0;
 
     font-size: 17px;
+    border: none;
 
     cursor: pointer;
 }
@@ -69,6 +70,16 @@
 .formLogin .loginInputs input:focus {
     outline: 2px solid #8a67d8;
     background-color: #49375f;
+}
+
+.formLogin .loginInputs .inputInvalid {
+    border: 1px solid #e05252;
+}
+
+.formLogin .loginInputs .inputError {
+    color: #e05252;
+    font-size: 12px;
+    margin-top: -5px;
 }
 
 .formLogin .loginHelp {

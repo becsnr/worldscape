@@ -35,3 +35,39 @@ export async function login(nick, password) {
 
     return dados;
 }
+
+// função responsável por cadastrar um novo usuário
+export async function register(nick, password) {
+    const resposta = await fetch(`${API_URL}/users`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            nick, password
+        })
+    });
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        throw new Error(dados.message || "Não foi possível criar a conta.")
+    }
+
+    return dados;
+}
+
+// função responsável de verificar se o nick já está cadastrado
+export async function checkNick(nick) {
+    const resposta = await fetch(
+        `${API_URL}/users/check-nick?nick=${encodeURIComponent(nick)}`
+    );
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        throw new Error(dados.message || "Não foi possível verificar o nick.")
+    }
+
+    return dados.exists;
+}

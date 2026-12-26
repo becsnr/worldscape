@@ -85,6 +85,13 @@ const addUser = db.prepare(`
     VALUES (?, ?)
 `);
 
+// verificar se nick já existe
+const findUserByNick = db.prepare(`
+    SELECT id, nick
+    FROM users
+    WHERE nick = ?
+`);
+
 // buscar usuário pelo nick
 const getUserByNick = db.prepare(`
     SELECT * FROM users
@@ -161,6 +168,7 @@ module.exports = {
     db,
     addUser,
     getUserByNick,
+    findUserByNick,
     getUserById,
     deleteUserById,
     addItem,
