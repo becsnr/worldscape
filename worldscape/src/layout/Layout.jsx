@@ -8,10 +8,12 @@ import { deleteItem, updateItemsOrder } from "../services/itemsService";
 import { getBook, searchBooks } from "../services/books";
 import { getMovie } from "../services/movies";
 import { getSerie } from "../services/series";
+import Header from "../components/header/Header";
 
 function Layout() {
     const { nick } = useParams();
     const [items, setItems] = useState([]);
+    const [editModalOpen, setEditModalOpen] = useState(false);
 
     const refreshItems = useCallback(async () => {
         async function fetchItems() {
@@ -101,7 +103,15 @@ function Layout() {
 
     return (
         <>
-            <Profile />
+            <Header 
+                nick={nick} 
+                onEditProfile={() => setEditModalOpen(true)}
+            />
+
+            <Profile
+                editModalOpen={editModalOpen}
+                onCloseEditModal={() => setEditModalOpen(false)} 
+            />
 
             <main>
                 <Outlet context={{ items, refreshItems, handleDeleteItem, handleUpdateOrder }} />

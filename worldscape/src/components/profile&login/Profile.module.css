@@ -1,18 +1,264 @@
-header {
+.profileHeader {
     display: flex;
     justify-content: space-between;
 }
 
 .profileContainer {
     display: flex;
+    align-items: center;
     gap: 20px;
 }
 
 .icon {
     width: 100px;
     height: 100px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     border-radius: 50%;
 
     background-color: blueviolet;
+    overflow: hidden;
+}
+
+.icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    background-color: red;
+}
+
+.icon span {
+    font-size: 32px;
+    color: white;
+}
+
+/* back do modal */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+}
+
+/* modal */
+.editModal {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    background-color: #0d0c10;
+    border: 1px solid #343039;
+    border-radius: 16px;
+
+    overflow-y: auto;
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modalHeader h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.modalHeader button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 8px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #aaa;
+
+    cursor: pointer;
+}
+
+.modalHeader button:hover {
+    background-color: #25222b;
+    color: white;
+}
+
+/* icon */
+.editIcon {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    position: relative;
+
+    margin-top: 25px;
+    padding: 30px;
+
+    background-color: #111014;
+    border: 1px solid #343039;
+    border-radius: 10px;
+}
+
+.editIcon .iconProfile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    width: 80px;
+    height: 80px;
+
+    border: 1px solid #343039;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.editIcon button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    border: 1px solid;
+    border-radius: 8px;
+
+    background-color: #211a2d;
+    color: #c5a9ff;
+}
+
+.iconProfile {
+    width: 80px;
+    height: 80px;
+
+    border: 1px solid #343039;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.iconProfile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.iconPencil {
+    position: absolute;
+    left: 85px;
+    bottom: 30px;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0 !important;
+
+    border: 2px solid #111014 !important;
+    border-radius: 50% !important;
+}
+
+/* inputs */ 
+.editField {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.editField label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.editFieldContent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.editFieldContent input,
+.editFieldContent textarea {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px 15px;
+
+    background-color: #111014;
+    border: 1px solid #39353e;
+    border-radius: 8px;
+
+    color: white;
+    font: inherit;
+}
+
+.editFieldContent textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.editFieldContent button,
+.editIcon button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #191720;
+    color: white;
+
+    cursor: pointer;
+}
+
+.editFieldContent button:hover,
+.editIcon button:hover {
+    background-color: #302641;
+}
+
+/* msg de erro */
+.saveError {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+    .editModal {
+        padding: 20px;
+    }
+
+    .editIcon {
+        padding: 20px;
+    }
 }

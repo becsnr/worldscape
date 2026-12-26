@@ -13,6 +13,17 @@ db.prepare(`
     )
 `).run();
 
+// criar colunas no users
+const columnsUsers = db.prepare("PRAGMA table_info(users)").all();
+
+if (!columnsUsers.some(column => column.name === "bio")) {
+    db.prepare("ALTER TABLE users ADD COLUMN bio TEXT").run();
+}
+
+if (!columnsUsers.some(column => column.name === "icon")) {
+    db.prepare("ALTER TABLE users ADD COLUMN icon TEXT").run();
+}
+
 // criar tabela de itens dos usuários
 db.prepare(`
     CREATE TABLE IF NOT EXISTS itemsUsers (
@@ -25,20 +36,20 @@ db.prepare(`
 `).run();
 
 // criar colunas no itemsUsers
-const colunas = db.prepare("PRAGMA table_info(itemsUsers)").all();
+const columnsItemsUsers = db.prepare("PRAGMA table_info(itemsUsers)").all();
 
 // coluna isbn (para livros)
-if (!colunas.some(coluna => coluna.name === "isbn")) {
+if (!columnsItemsUsers.some(column => column.name === "isbn")) {
     db.prepare("ALTER TABLE itemsUsers ADD COLUMN isbn TEXT").run();
 }
 
 // coluna autor (para livros)
-if (!colunas.some(coluna => coluna.name === "autor")) {
+if (!columnsItemsUsers.some(column => column.name === "autor")) {
     db.prepare("ALTER TABLE itemsUsers ADD COLUMN autor TEXT").run();
 }
 
 // coluna posição dos items
-if (!colunas.some(coluna => coluna.name === "position")) {
+if (!columnsItemsUsers.some(column => column.name === "position")) {
     db.prepare(`
         ALTER TABLE itemsUsers
         ADD COLUMN position INTEGER DEFAULT 0    
@@ -80,9 +91,16 @@ const getUserByNick = db.prepare(`
     WHERE nick = ?
 `);
 
+// atualizar perfil do usuário
+const updateUserProfile = db.prepare(`
+   UPDATE users
+   SET nick = ?, bio = ?, icon = ?
+   WHERE id = ? 
+`);
+
 // buscar usuário pelo id
 const getUserById = db.prepare(`
-    SELECT id, nick FROM users
+    SELECT id, nick, bio, icon FROM users
     WHERE id = ?
 `);
 
@@ -151,6 +169,7 @@ module.exports = {
     getLastPosition,
     updateItem,
     updatePosition,
+    updateUserProfile,
     deleteItem,
     addBookToCatalog,
     getBooksFromCatalog

@@ -1,16 +1,61 @@
-const express = require("express");
-const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
-const cors = require("cors");
+const express = require("express"); // cria e gerencia o servidor e as rotas da API
+const bcrypt = require("bcrypt"); // criptografa as senhas 
+const jwt = require("jsonwebtoken"); // cria e verifica tokens JWT p/ autenticar users
+const cors = require("cors"); // permite q o front acesse o back mesmo qnd estão em origens diferentes
+const multer = require("multer"); // recebe arquivos enviados pelo front, como os icons
+const path = require("path"); // trabalha com caminhos de arquivos e pastas
+const fs = require("fs"); // permite acessar e manipular o sistema de arquivos, como criar pastas, verificar se existem e ler ou exluir arquivos
 
-const { db, addUser, getUserByNick, getUserById, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
+const { db, addUser, getUserByNick, getUserById, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
 
 const JWT_SECRET = "minha-chave-secreta";
 
 const app = express();
 
+const uploadDir = path.join(__dirname, "uploads"); // pasta onde as imgs (icons) serão salvas
+
+// verifica se a pasta ja existe
+if (!fs.existsSync(uploadDir)) {
+    // cria a pasta caso ainda ñ exista
+    fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+// configura o armazenamento no disco
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, uploadDir);
+    },
+
+    // gera um nome único p/ cada img
+    filename: (req, file, cb) => {
+        const extension = path.extname(file.originalname).toLowerCase();
+        const fileName = `${Date.now()}${extension}`;
+
+        cb(null, fileName);
+    }
+});
+
+// configura como os arquivos enviados serão recebidos e armazenados
+const upload = multer({
+    storage,
+    fileFilter: (req, file, cb) => {
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (allowedTypes.includes(file.mimetype)) {
+            cb(null, true);
+        } else {
+            cb(new Error("Formato inválido! Escolha JPG, JPEG ou WEBP."))
+        }
+    }
+}); 
+
 app.use(cors());
 app.use(express.json());
+app.use("/uploads", express.static(uploadDir));
 
 app.get("/", (req, res) => {
     res.json({ message: "Escape API funcionando!" });
@@ -126,7 +171,9 @@ app.get("/users/:nick", (req, res) => {
 
     res.json({
         id: user.id,
-        nick: user.nick
+        nick: user.nick,
+        bio: user.bio,
+        icon: user.icon
     });
 });
 
@@ -196,6 +243,58 @@ app.get("/perfil", verificarToken, (req, res) => {
         message: "Você está na área protegida!",
         usuario
     });
+});
+
+// ATUALIZAR PERFIL DO USUÁRIO
+app.put("/users", verificarToken, upload.single("icon"), (req, res) => {
+    const { nick, bio } = req.body;
+
+    if (!nick?.trim()) {
+        return res.status(400).json({
+            message: "O nick é obrigatório!"
+        });
+    }
+
+    try {
+        // busca o user q está autenticado
+        const currentUser = getUserById.get(req.usuario.id);
+
+        if (!currentUser) {
+            return res.status(404).json({
+                message: "Usuário não encontrado."
+            });
+        }
+
+        const icon = req.file
+            ? `/uploads/${req.file.filename}`
+            : currentUser.icon;
+
+        updateUserProfile.run(
+            nick.trim(),
+            bio || "",
+            icon || "",
+            req.usuario.id
+        );
+
+        res.json({
+            message: "Perfil atualizado com sucesso!",
+            user: {
+                nick: nick.trim(),
+                bio: bio || "",
+                icon
+            }
+        });
+    } catch (error) {
+        if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+            return res.status(409).json({
+                message: "Esse nick já está sendo utilizado!"
+            });
+        }
+
+        res.status(500).json({
+            message: "Não foi possível atualizar o perfil."
+        });
+    }
 });
 
 // EXCLUIR USUÁRIO
