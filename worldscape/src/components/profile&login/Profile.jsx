@@ -275,20 +275,21 @@ function Profile({ editModalOpen, onCloseEditModal }) {
                             </p>
                         )}
 
-                        <button 
-                            type="button"
-                            onClick={onCloseEditModal}
-                        >
-                            Cancelar
-                        </button>
-
-                        <button 
-                            type="button"
-                            onClick={handleSave}
-                            disabled={saving}
-                        >
-                            {saving ? "Salvando..." : "Salvar"}
-                        </button>
+                        <div className={styles.modalActions}>
+                            <button
+                                type="button"
+                                onClick={onCloseEditModal}
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                type="button"
+                                onClick={handleSave}
+                                disabled={saving}
+                            >
+                                {saving ? "Salvando..." : "Salvar"}
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}

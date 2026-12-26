@@ -28,8 +28,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-
-    background-color: red;
 }
 
 .icon span {
@@ -48,7 +46,8 @@
     justify-content: center;
 
     padding: 20px;
-    backdrop-filter: blur(1px);
+    background-color: #000000bf;
+    backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(1px);
 }
 
@@ -58,7 +57,7 @@
     flex-direction: column;
 
     width: 100%;
-    max-width: 720px;
+    max-width: 600px;
     max-height: 90vh;
 
     padding: 30px;
@@ -80,14 +79,19 @@
 .modalHeader h2 {
     margin: 0;
     font-size: 22px;
+    font-weight: 600;
+    color: #c5a9ff;
 }
 
 .modalHeader button {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    width: 36px;
+    height: 36px;
     
-    padding: 8px;
+    padding: 0;
 
     border: none;
     border-radius: 8px;
@@ -96,30 +100,32 @@
     color: #aaa;
 
     cursor: pointer;
+    transition: .2s;
 }
 
 .modalHeader button:hover {
     background-color: #25222b;
-    color: white;
+    color: #c5a9ff;
 }
 
 /* icon */
 .editIcon {
     display: flex;
     align-items: center;
-    gap: 20px;
 
     position: relative;
 
     margin-top: 25px;
     padding: 30px;
 
+    min-height: 110px;
+
     background-color: #111014;
     border: 1px solid #343039;
     border-radius: 10px;
 }
 
-.editIcon .iconProfile {
+.iconProfile {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -128,40 +134,13 @@
 
     width: 80px;
     height: 80px;
+    flex-shrink: 0;
 
-    border: 1px solid #343039;
+    border: 2px solid #653eb8;
     border-radius: 50%;
 
-    cursor: pointer;
-}
-
-.editIcon button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 10px 15px;
-
-    border: 1px solid;
-    border-radius: 8px;
-
-    background-color: #211a2d;
-    color: #c5a9ff;
-}
-
-.iconProfile {
-    width: 80px;
-    height: 80px;
-
-    border: 1px solid #343039;
-
     overflow: hidden;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
+    cursor: pointer;
 }
 
 .iconProfile img {
@@ -190,18 +169,29 @@
     flex-direction: column;
     gap: 10px;
 
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .editField label {
     font-size: 15px;
     font-weight: 600;
+    color: #c5a9ff;
 }
 
 .editFieldContent {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.editFieldContent span {
+    flex: 0 1 auto;
+    min-width: 0;
+
+    color: #e5e1eb;
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
 }
 
 .editFieldContent input,
@@ -217,10 +207,18 @@
 
     color: white;
     font: inherit;
+
+    outline: none;
+    transition: border-color .2s;
+}
+
+.editFieldContent input:focus,
+.editFieldContent textarea:focus {
+    border-color: #8a67d8;
 }
 
 .editFieldContent textarea {
-    min-height: 100px;
+    min-height: 60px;
     resize: vertical;
 }
 
@@ -230,20 +228,73 @@
     align-items: center;
     justify-content: center;
 
-    padding: 9px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
 
-    border: none;
+    padding: 0;
+
+    border: 1px solid #343039;
     border-radius: 8px;
 
     background-color: #191720;
-    color: white;
+    color: #c5a9ff;
 
     cursor: pointer;
+    transition: .2s;
 }
 
 .editFieldContent button:hover,
 .editIcon button:hover {
     background-color: #302641;
+    border-color: #653eb8;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 25px;
+    padding-top: 18px;
+}
+
+.modalActions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    box-sizing: border-box;
+
+    padding: 11px 22px;
+
+    border: 1px solid #653eb8;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+/* botão salvar */
+.modalActions button:last-child {
+    background-color: #653eb8;
+}
+
+.modalActions button:first-child:hover,
+.modalActions button:last-child:hover {
+    background-color: #8a67d8;
+}
+
+/* botão desabilitado */
+.modalActions button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
 /* msg de erro */
@@ -260,5 +311,36 @@
 
     .editIcon {
         padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modalOverlay {
+        padding: 12px;
+    }
+
+    .editModal {
+        padding: 20px;
+        max-height: 95vh;
+    }
+
+    .modalHeader h2 {
+        font-size: 19px;
+    }
+
+    .editIcon {
+        padding: 15px;
+        min-height: 100px;
+    }
+
+    .iconProfile {
+        width: 75px;
+        height: 75px;
+    }
+
+    .modalActions button {
+        min-width: 0;
+        flex: 1;
+        padding: 11px 14px;
     }
 }
