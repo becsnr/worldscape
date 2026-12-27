@@ -154,6 +154,26 @@ function Login() {
                     }
                 </button>
 
+                {isRegistering && (
+                    <>
+                        <div className={styles.divider}>
+                            <span>Já tem uma conta?</span>
+                        </div>
+
+                            <button 
+                                type="button"
+                                className={styles['loginButton-create']}
+                                onClick={() => {
+                                    setIsRegistering(false);
+                                    setNickError("");
+                                    setMessage("");
+                                }}
+                            >
+                                Fazer login
+                            </button>
+                    </>
+                )}
+
                 {!isRegistering && (
                     <>
                         <div className={styles.divider}>
