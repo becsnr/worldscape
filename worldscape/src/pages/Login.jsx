@@ -91,6 +91,7 @@ function Login() {
                 <div className={styles.options}>
                     <button
                         type="button"
+                        className={!isRegistering ? styles.activeForm : ""}
                         onClick={() => {
                             setIsRegistering(false);
                             setNickError("");
@@ -102,6 +103,7 @@ function Login() {
 
                     <button
                         type="button"
+                        className={isRegistering ? styles.activeForm : ""}
                         onClick={() => {
                             setIsRegistering(true);
                             setNickError("");
