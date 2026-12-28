@@ -84,7 +84,7 @@ function Login() {
 
     return (
         <section className={styles.loginSection}>
-            <h1>WorldScape</h1>
+            <h1 className={styles.loginTitle}>WorldScape</h1>
 
             {/* ao enviar, executa handleLogin */}
             <form onSubmit={handleSubmit} className={styles.formLogin}>
@@ -149,8 +149,8 @@ function Login() {
 
                 <button type="submit" disabled={loading} className={styles['loginButton-enter']}>
                     {loading 
-                        ? (isRegistering ? "Cadastrando..." : "Entrando...")
-                        : (isRegistering ? "Cadastrar" : "Entrar")
+                        ? (isRegistering ? "Criando conta..." : "Entrando...")
+                        : (isRegistering ? "Criar conta" : "Entrar")
                     }
                 </button>
 
