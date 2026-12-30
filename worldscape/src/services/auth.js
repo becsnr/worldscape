@@ -1,7 +1,7 @@
 const API_URL = "http://localhost:3000";
 
 // função responsavel por realizar o login
-export async function login(nick, password) {
+export async function login(identificador, password) {
     // envia uma requisição para a rota /login do backend
     const resposta = await fetch(`${API_URL}/login`, {
         // envia dados para o servidor
@@ -12,7 +12,7 @@ export async function login(nick, password) {
         },
         // converte os dados do usuário para JSON antes de enviá-los
         body: JSON.stringify({
-            nick: nick,
+            identificador: identificador,
             password: password
         })
     });
@@ -46,14 +46,14 @@ export function logout() {
 }
 
 // função responsável por cadastrar um novo usuário
-export async function register(nick, password) {
+export async function register(nick, email, password) {
     const resposta = await fetch(`${API_URL}/users`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            nick, password
+            nick, email, password
         })
     });
 

@@ -6,7 +6,7 @@ const multer = require("multer"); // recebe arquivos enviados pelo front, como o
 const path = require("path"); // trabalha com caminhos de arquivos e pastas
 const fs = require("fs"); // permite acessar e manipular o sistema de arquivos, como criar pastas, verificar se existem e ler ou exluir arquivos
 
-const { db, addUser, getUserByNick, findUserByNick, getUserById, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
+const { db, addUser, getUserByNick, findUserByNick, getUserById, getUserByNickOrEmail, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
 
 const JWT_SECRET = "minha-chave-secreta";
 
@@ -72,11 +72,12 @@ app.post("/test", (req, res) => {
 // CRIAR CONTA
 app.post("/users", async (req, res) => {
     const nick = req.body.nick?.trim();
+    const email = req.body.email?.trim().toLowerCase();
     const password = req.body.password;
 
-    if (!nick || !password) {
+    if (!nick || !email || !password) {
         return res.status(400).json({
-            message: "Nick e senha são obrigatórios!"
+            message: "Nick, email e senha são obrigatórios!"
         });
     }
 
@@ -92,34 +93,56 @@ app.post("/users", async (req, res) => {
         });
     }
 
+    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailValido.test(email)) {
+        return res.status(400).json({
+            message: "Digite um email válido!"
+        });
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
 
     try {
-        addUser.run(nick, passwordHash);
+        addUser.run(nick, passwordHash, email);
 
         res.json({
         message: "Usuário criado com sucesso!",
         nick
         });
     } catch (error) {
-        res.status(400).json({
-            message: "Esse nick já existe!"
+        if (error.message.includes("users.email")) {
+            return res.status(400).json({
+                message: "Esse email já está cadastrado!"
+            });
+        }
+
+        if (error.message.includes("users.nick")) {
+            return res.status(400).json({
+                message: "Esse nick já existe!"
+            });
+        }
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Erro ao criar usuário!"
         });
     }
 });
 
 // FAZER LOGIN
 app.post("/login", async (req, res) => {
-    const nick = req.body.nick?.trim();
+    const identificador = req.body.identificador?.trim();
     const password = req.body.password;
 
-    if (!nick || !password) {
+    if (!identificador || !password) {
         return res.status(400).json({
-            message: "Nick e senha são obrigatórios!"
+            message: "Nick ou email e senha são obrigatórios!"
         });
     }
 
-    const user = getUserByNick.get(nick);
+    const user = getUserByNickOrEmail.get(identificador, identificador.toLowerCase());
 
     if (!user) {
         return res.status(404).json({

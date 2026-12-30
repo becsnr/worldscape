@@ -7,6 +7,7 @@ import { login, register, checkNick } from "../services/auth";
 function Login() {
     const [nick, setNick] = useState("");
     const [nickError, setNickError] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
     const [message, setMessage] = useState(""); // guarda msgs de erro ou info p/ o usuário
@@ -54,7 +55,7 @@ function Login() {
         try {
             if (isRegistering) {
                 // realiza o cadastro
-                const dados = await register(nick, password);
+                const dados = await register(nick, email, password);
 
                 // mostra a msg de sucesso
                 setMessage(dados.message);
@@ -65,7 +66,7 @@ function Login() {
                 // limpa o campo de senha
                 setPassword("");
             } else {
-                await login(nick, password); // realiza o login
+                 const dados = await login(nick, password); // realiza o login
                 
                 navigate(`/@${nick}`); // redireciona p/ o perfil do usuário
             }
@@ -122,12 +123,22 @@ function Login() {
                             setNick(event.target.value);
                             setNickError("");
                         }} 
-                        placeholder="Nick" 
+                        placeholder={isRegistering ? "Nick" : "Nick ou email"}
                         className={nickError ? styles.inputInvalid : ""}
                         required 
                     />
 
                     {nickError && <span className={styles.inputError}>{nickError}</span>}
+
+                    {isRegistering && (
+                        <input 
+                            type="email" 
+                            value={email} 
+                            onChange={(event) => setEmail(event.target.value)}
+                            placeholder="Email"
+                            required 
+                        />
+                    )}
 
                     <input 
                         type="password" 

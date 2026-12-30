@@ -24,6 +24,17 @@ if (!columnsUsers.some(column => column.name === "icon")) {
     db.prepare("ALTER TABLE users ADD COLUMN icon TEXT").run();
 }
 
+if (!columnsUsers.some(column => column.name === "email")) {
+    db.prepare("ALTER TABLE users ADD COLUMN email TEXT").run();
+} 
+
+// impedir que duas contas usem o mesmo email
+db.prepare(`
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email
+    ON users(email)
+    WHERE email IS NOT NULL
+`).run();
+
 // criar tabela de itens dos usuários
 db.prepare(`
     CREATE TABLE IF NOT EXISTS itemsUsers (
@@ -81,8 +92,8 @@ const getBooksFromCatalog = db.prepare(`
 
 // cadastrar usuário
 const addUser = db.prepare(`
-    INSERT INTO users (nick, senha)
-    VALUES (?, ?)
+    INSERT INTO users (nick, senha, email)
+    VALUES (?, ?, ?)
 `);
 
 // verificar se nick já existe
@@ -96,6 +107,12 @@ const findUserByNick = db.prepare(`
 const getUserByNick = db.prepare(`
     SELECT * FROM users
     WHERE nick = ?
+`);
+
+// bucar usuário pelo nick ou email
+const getUserByNickOrEmail = db.prepare(`
+    SELECT * FROM users
+    WHERE nick = ? OR email = ?
 `);
 
 // atualizar perfil do usuário
@@ -168,6 +185,7 @@ module.exports = {
     db,
     addUser,
     getUserByNick,
+    getUserByNickOrEmail,
     findUserByNick,
     getUserById,
     deleteUserById,
