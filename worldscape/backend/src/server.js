@@ -1,14 +1,30 @@
-const express = require("express"); // cria e gerencia o servidor e as rotas da API
-const bcrypt = require("bcrypt"); // criptografa as senhas 
-const jwt = require("jsonwebtoken"); // cria e verifica tokens JWT p/ autenticar users
-const cors = require("cors"); // permite q o front acesse o back mesmo qnd estão em origens diferentes
-const multer = require("multer"); // recebe arquivos enviados pelo front, como os icons
-const path = require("path"); // trabalha com caminhos de arquivos e pastas
-const fs = require("fs"); // permite acessar e manipular o sistema de arquivos, como criar pastas, verificar se existem e ler ou exluir arquivos
+import dotenv from "dotenv"; // biblioteca dotenv
 
-const { db, addUser, getUserByNick, findUserByNick, getUserById, getUserByNickOrEmail, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } = require("./database");
+import express from "express"; // cria e gerencia o servidor e as rotas da API
 
-const JWT_SECRET = "minha-chave-secreta";
+import bcrypt from "bcrypt"; // criptografa as senhas 
+
+import jwt from "jsonwebtoken"; // cria e verifica tokens JWT p/ autenticar users
+
+import cors from "cors"; // permite q o front acesse o back mesmo qnd estão em origens diferentes
+
+import multer from "multer"; // recebe arquivos enviados pelo front, como os icons
+
+import path from "path"; // trabalha com caminhos de arquivos e pastas
+
+import fs from "fs"; // permite acessar e manipular o sistema de arquivos, como criar pastas, verificar se existem e ler ou exluir arquivos
+
+import { fileURLToPath } from "url"; // converte a url do arquivo em um caminho do sistema
+
+import { db, addUser, getUserByNick, findUserByNick, getUserById, getUserByNickOrEmail, deleteUserById, addItem, verificarItem, getItemsUsersByUserId, updateItem, updatePosition, updateUserProfile, deleteItem, addBookToCatalog, getBooksFromCatalog, getLastPosition } from "./database.js";
+
+const __filename = fileURLToPath(import.meta.url); // obtém o caminho completo do arquivo atual
+const __dirname = path.dirname(__filename); // obtém o caminho da pasta onde o arquivo atual está localizado
+
+// carrega as variáveis de ambiente do arquivo .env
+dotenv.config();
+
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const app = express();
 

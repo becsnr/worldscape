@@ -1,4 +1,4 @@
-const Database = require("better-sqlite3");
+import Database from "better-sqlite3";
 
 const db = new Database("database.db");
 
@@ -181,7 +181,7 @@ const deleteItem = db.prepare(`
     WHERE id = ? AND user_id = ?
 `);
 
-module.exports = {
+export {
     db,
     addUser,
     getUserByNick,
